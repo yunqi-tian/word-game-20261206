@@ -5,7 +5,14 @@
 // Outside the grader, MAKEFUN_OUTPUT_DIR stands in for /output:
 //   mkdir -p out && MAKEFUN_OUTPUT_DIR=out node main.ts
 
-import { cpSync, existsSync, mkdirSync, writeFileSync } from 'node:fs';
+import {
+  cpSync,
+  existsSync,
+  mkdirSync,
+  readdirSync,
+  readFileSync,
+  writeFileSync,
+} from 'node:fs';
 import { join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { buildDossier, DossierError } from './vendor/makefun-game.ts';
@@ -21,6 +28,28 @@ if (existsSync(join(here, 'screenshots'))) {
   cpSync(join(here, 'screenshots'), join(out, 'screenshots'), {
     recursive: true,
   });
+}
+
+// The repository cannot carry the JPEG screenshots as binaries, so it
+// carries them as base64 text in screenshots-b64/ instead. When the
+// copied screenshots/ holds no image (the graded run from the pushed
+// repo), decode them into the output screenshots/ before the dossier
+// is built. The decoded bytes are identical to the original JPEGs, so
+// the dossier is the same one the library writes from them.
+const outShots = join(out, 'screenshots');
+const hasImage = readdirSync(outShots).some((name) =>
+  /\.(jpe?g|png)$/i.test(name),
+);
+if (!hasImage) {
+  const b64Dir = join(here, 'screenshots-b64');
+  for (const name of readdirSync(b64Dir).sort()) {
+    if (!name.endsWith('.jpg.b64')) continue;
+    const target = name.slice(0, -'.b64'.length);
+    writeFileSync(
+      join(outShots, target),
+      Buffer.from(readFileSync(join(b64Dir, name), 'utf8'), 'base64'),
+    );
+  }
 }
 
 // The scorer's own caps for this bounty: the dossier text is capped at
