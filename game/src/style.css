@@ -1,0 +1,257 @@
+/* style.css — the look of CHAINED!: a warm paper-and-ink board with a
+   deep indigo frame, big readable chain tiles, and a clock that turns
+   red when time gets short. System fonts only, no network assets. */
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  background: #1b1b2f;
+  color: #2b2118;
+  font-family: "Segoe UI", system-ui, -apple-system, Roboto, "Helvetica Neue", Arial, sans-serif;
+}
+
+#root { min-height: 100vh; display: flex; justify-content: center; }
+
+.app {
+  width: min(880px, 100%);
+  margin: 0 auto;
+  padding: 18px 20px 28px;
+  background: #f7f0dd;
+  background-image: radial-gradient(#e7dcc0 1px, transparent 1px);
+  background-size: 22px 22px;
+  box-shadow: 0 0 0 6px #12121f, 0 0 60px rgba(0, 0, 0, 0.5);
+}
+
+.header { text-align: center; margin-bottom: 10px; }
+
+.title {
+  margin: 0;
+  font-size: 52px;
+  line-height: 1;
+  letter-spacing: 4px;
+  color: #c0392b;
+  text-shadow: 2px 2px 0 #2b2118;
+}
+
+.tagline { margin: 6px 0 0; font-size: 17px; color: #6b5d4f; font-style: italic; }
+
+.hud {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 10px;
+  margin: 14px 0 10px;
+}
+
+.stat {
+  background: #fffdf4;
+  border: 2px solid #2b2118;
+  border-radius: 10px;
+  padding: 8px 10px;
+  text-align: center;
+  box-shadow: 3px 3px 0 #2b2118;
+}
+
+.stat-label { display: block; font-size: 11px; letter-spacing: 2px; color: #8a7a68; }
+.stat-value { font-size: 26px; line-height: 1.1; color: #2b2118; }
+.streak-value { color: #c0392b; }
+
+.clock-wrap { margin: 4px 0 8px; }
+.clock-label {
+  display: flex;
+  justify-content: space-between;
+  font-size: 12px;
+  letter-spacing: 2px;
+  color: #6b5d4f;
+  margin-bottom: 4px;
+}
+.clock-seconds { font-weight: 700; color: #2b2118; }
+.clock-bar {
+  height: 16px;
+  border: 2px solid #2b2118;
+  border-radius: 999px;
+  background: #fffdf4;
+  overflow: hidden;
+}
+.clock-fill {
+  height: 100%;
+  width: 100%;
+  background: #27ae60;
+  transition: width 0.1s linear;
+}
+.clock-fill.low { background: #c0392b; }
+
+.strikes-row {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+  justify-content: center;
+  font-size: 13px;
+  letter-spacing: 2px;
+  color: #6b5d4f;
+  margin-bottom: 10px;
+}
+.strikes-dots { font-size: 16px; letter-spacing: 6px; color: #27ae60; }
+.strikes-dots.danger { color: #c0392b; }
+
+.need-box {
+  display: flex;
+  gap: 12px;
+  align-items: baseline;
+  justify-content: center;
+  flex-wrap: wrap;
+  background: #2b2118;
+  color: #f7f0dd;
+  border-radius: 12px;
+  padding: 12px 16px;
+  margin-bottom: 14px;
+}
+.need-text { font-size: 16px; }
+.need-letter {
+  font-size: 44px;
+  font-weight: 900;
+  line-height: 1;
+  color: #f5c518;
+  text-shadow: 0 0 18px rgba(245, 197, 24, 0.45);
+}
+.need-count { font-size: 13px; color: #cbbfa8; }
+
+.chain-box { margin-bottom: 12px; }
+.chain-label { font-size: 11px; letter-spacing: 3px; color: #8a7a68; margin-bottom: 6px; }
+.chain {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  align-items: center;
+  min-height: 56px;
+  background: #fffdf4;
+  border: 2px solid #2b2118;
+  border-radius: 12px;
+  padding: 10px 12px;
+  box-shadow: 3px 3px 0 #2b2118;
+}
+.chain-word {
+  display: inline-block;
+  padding: 6px 10px;
+  border-radius: 8px;
+  background: #efe6cd;
+  border: 2px solid #b8a888;
+  font-weight: 800;
+  font-size: 17px;
+  letter-spacing: 1px;
+}
+.chain-word.starter { background: #dfe9ff; border-color: #7a9bd6; }
+.chain-word.current {
+  background: #f5c518;
+  border-color: #2b2118;
+  box-shadow: 2px 2px 0 #2b2118;
+}
+.chain-arrow { color: #b8a888; font-weight: 900; }
+
+.feedback {
+  min-height: 26px;
+  font-size: 16px;
+  text-align: center;
+  margin: 2px 0 10px;
+  color: #6b5d4f;
+}
+.feedback.good { color: #1e7d46; font-weight: 700; }
+.feedback.bad { color: #c0392b; font-weight: 700; }
+
+.input-row {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+  justify-content: center;
+}
+.word-input {
+  flex: 1 1 240px;
+  max-width: 340px;
+  font-size: 20px;
+  padding: 12px 14px;
+  border: 2px solid #2b2118;
+  border-radius: 10px;
+  background: #fff;
+  color: #2b2118;
+  text-transform: uppercase;
+  letter-spacing: 2px;
+  outline: none;
+}
+.word-input:focus { box-shadow: 0 0 0 3px #f5c518; }
+
+.btn {
+  font-size: 16px;
+  font-weight: 700;
+  padding: 12px 18px;
+  border: 2px solid #2b2118;
+  border-radius: 10px;
+  background: #fffdf4;
+  color: #2b2118;
+  cursor: pointer;
+  box-shadow: 3px 3px 0 #2b2118;
+}
+.btn:hover { transform: translate(-1px, -1px); box-shadow: 4px 4px 0 #2b2118; }
+.btn:active { transform: translate(2px, 2px); box-shadow: 1px 1px 0 #2b2118; }
+.btn-primary { background: #c0392b; color: #fff; }
+.btn-big { display: block; margin: 14px auto 4px; font-size: 19px; padding: 14px 26px; }
+
+.hint-line {
+  min-height: 22px;
+  text-align: center;
+  font-size: 14px;
+  color: #8a6d1f;
+  margin-top: 10px;
+}
+
+.overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(18, 18, 31, 0.72);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  z-index: 10;
+}
+.overlay.hidden { display: none; }
+.overlay-card {
+  width: min(620px, 100%);
+  max-height: 92vh;
+  overflow-y: auto;
+  background: #f7f0dd;
+  border: 3px solid #2b2118;
+  border-radius: 16px;
+  padding: 22px 26px;
+  box-shadow: 6px 6px 0 #2b2118;
+  text-align: center;
+}
+.overlay-card h2 { margin: 0 0 6px; font-size: 34px; color: #c0392b; }
+.overlay-sub { margin: 0 0 10px; font-size: 16px; color: #6b5d4f; }
+.overlay-note { font-size: 13px; color: #8a7a68; margin: 12px 0 0; }
+
+.rules { text-align: left; font-size: 15px; line-height: 1.5; }
+.rules h2 { text-align: center; }
+.rules ol { padding-left: 22px; margin: 8px 0; }
+.rules li { margin-bottom: 5px; }
+
+.end-stats {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 10px;
+  margin: 16px 0 6px;
+}
+.end-stats > div {
+  background: #fffdf4;
+  border: 2px solid #2b2118;
+  border-radius: 10px;
+  padding: 10px;
+}
+.end-stats span { display: block; font-size: 11px; letter-spacing: 2px; color: #8a7a68; }
+.end-stats strong { font-size: 26px; }
+
+@media (max-width: 560px) {
+  .title { font-size: 40px; }
+  .stat-value { font-size: 20px; }
+  .need-letter { font-size: 34px; }
+}
